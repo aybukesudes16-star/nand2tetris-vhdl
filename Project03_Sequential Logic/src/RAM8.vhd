@@ -1,9 +1,9 @@
 ---------------------------------------------------------------------------------- 
--- Engineer: 
+-- Engineer: Aybüke
 -- Create Date: 28.11.2026 15:01:11 
 -- Module Name: RAM8 - Behavioral
 -- Project Name: Nand2Tetris VHDL vers.
---8*16=128 bit storage
+
 ----------------------------------------------------------------------------------
 
 
@@ -15,7 +15,7 @@ entity RAM8 is
    inRam:in STD_LOGIC_VECTOR (15 downto 0);
    load:in STD_LOGIC;
    address:in STD_LOGIC_VECTOR (2 downto 0);
-   clk:in STD_lOGIC;
+   clk:in STD_LOGIC;
    outRam: out STD_LOGIC_VECTOR(15 downto 0)
  );
 end RAM8;
@@ -67,25 +67,26 @@ signal out0, out1, out2, out3, out4, out5, out6, out7 : STD_LOGIC_VECTOR (15 dow
 begin
 
 U_DMUX: dmux8way_gate port map (
-        in_dmux => load,
+        in_signal => load,
         sel     => address,
         a => load0, b => load1, c => load2, d => load3,
         e => load4, f => load5, g => load6, h => load7
     );
 
-R0: Register16 port map (in_reg => in_ram, load => load0, clk => clk, out_reg => out0);
-    R1: Register16 port map (in_reg => in_ram, load => load1, clk => clk, out_reg => out1);
-    R2: Register16 port map (in_reg => in_ram, load => load2, clk => clk, out_reg => out2);
-    R3: Register16 port map (in_reg => in_ram, load => load3, clk => clk, out_reg => out3);
-    R4: Register16 port map (in_reg => in_ram, load => load4, clk => clk, out_reg => out4);
-    R5: Register16 port map (in_reg => in_ram, load => load5, clk => clk, out_reg => out5);
-    R6: Register16 port map (in_reg => in_ram, load => load6, clk => clk, out_reg => out6);
-    R7: Register16 port map (in_reg => in_ram, load => load7, clk => clk, out_reg => out7);
+    R0: Register16 port map (in_reg => inRam, load => load0, clk => clk, out_reg => out0);
+    R1: Register16 port map (in_reg => inRam, load => load1, clk => clk, out_reg => out1);
+    R2: Register16 port map (in_reg => inRam, load => load2, clk => clk, out_reg => out2);
+    R3: Register16 port map (in_reg => inRam, load => load3, clk => clk, out_reg => out3);
+    R4: Register16 port map (in_reg => inRam, load => load4, clk => clk, out_reg => out4);
+    R5: Register16 port map (in_reg => inRam, load => load5, clk => clk, out_reg => out5);
+    R6: Register16 port map (in_reg => inRam, load => load6, clk => clk, out_reg => out6);
+    R7: Register16 port map (in_reg => inRam, load => load7, clk => clk, out_reg => out7);
 U_MUX: mux8way16_gate port map (
         a => out0, b => out1, c => out2, d => out3,
         e => out4, f => out5, g => out6, h => out7,
         sel           => address,
-        out_mux8way16 => out_ram
+        out_mux8way16 => outRam
     );
 
 end Behavioral;
+
