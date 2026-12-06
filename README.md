@@ -6,3 +6,6 @@ Goals:
 - Build ALU and CPU from NAND gates
 - Simulate designs using Xilinx tools
 - Document each project with testbench and waveform outputs
+
+
+https://nand2tetris-hdl.github.io/
