@@ -52,7 +52,7 @@ begin
 
 
     U_DMUX: Dmux4way_gate port map (
-        in_dmux => load,
+        in_signal => load,
         sel     => address(13 downto 12),
         a => load0, b => load1, c => load2, d => load3
     );
