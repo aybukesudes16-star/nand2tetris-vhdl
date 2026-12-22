@@ -37,7 +37,7 @@ Port(
 ); 
 end component;
 
-component mux8way16_gate
+component mux8way16
 Port(
  a:in STD_LOGIC_VECTOR(15 downto 0);
  b:in STD_LOGIC_VECTOR(15 downto 0);
@@ -81,7 +81,7 @@ U_DMUX: dmux8way_gate port map (
     R5: Register16 port map (in_reg => inRam, load => load5, clk => clk, out_reg => out5);
     R6: Register16 port map (in_reg => inRam, load => load6, clk => clk, out_reg => out6);
     R7: Register16 port map (in_reg => inRam, load => load7, clk => clk, out_reg => out7);
-U_MUX: mux8way16_gate port map (
+U_MUX: mux8way16 port map (
         a => out0, b => out1, c => out2, d => out3,
         e => out4, f => out5, g => out6, h => out7,
         sel           => address,
