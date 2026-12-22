@@ -38,7 +38,7 @@ Port(
  );
 end component;
 
-component mux8way16_gate
+component mux8way16
         Port (
             a, b, c, d, e, f, g, h : in  STD_LOGIC_VECTOR (15 downto 0);
             sel           : in  STD_LOGIC_VECTOR (2 downto 0);
@@ -123,7 +123,7 @@ B0: RAM8 port map (
     );
 
 
-U_MUX: mux8way16_gate port map (
+U_MUX: mux8way16 port map (
         a => out0, b => out1, c => out2, d => out3,
         e => out4, f => out5, g => out6, h => out7,
         sel           => address(5 downto 3),
